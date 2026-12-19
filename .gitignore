@@ -10,4 +10,7 @@ build/
 .claude/
 skills-lock.json
 ~/
-.junie/skills/modern-web-guidance
+.junie/
+*.png
+create_desk_skills.sh
+MANIFEST.in
