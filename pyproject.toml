@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=75,<82"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "desk-inbox"
+version = "0.1.0"
+description = "A private Ubuntu desktop file inbox"
+requires-python = ">=3.12"
+dependencies = [
+    "anyio>=4.5,<5",
+    "cryptography>=44,<48",
+    "fastapi>=0.115,<1",
+    "pydantic>=2.7,<3",
+    "PySide6>=6.8,<7",
+    "segno>=1.6,<2",
+    "uvicorn>=0.34,<1",
+]
+
+[project.optional-dependencies]
+test = [
+    "httpx>=0.27,<1",
+    "pytest>=8.3,<10",
+]
+
+[project.scripts]
+desk = "desktop.app.cli:main"
+desk-api = "desktop.app.api.server:main"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+include = ["desktop", "desktop.app", "desktop.app.*"]
+
+[tool.setuptools.package-data]
+"desktop.app" = ["assets/*.svg", "assets/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["desktop/tests"]
+addopts = "-ra"

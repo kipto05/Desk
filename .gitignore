@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+.idea/
+.agents/
+.claude/
+skills-lock.json
+~/
+.junie/skills/modern-web-guidance
